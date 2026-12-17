@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Правда или миф? — Флешкарточки</title>
+</head>
+<body style="margin:0; padding:0; background:#f8f7fc; font-family: Georgia, 'Times New Roman', Times, serif;">
+
+<div id="rus-trainer-tilda-widget" class="cr-widget">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #f8f7fc;
+    }
+
+    #rus-trainer-tilda-widget {
+      --primary: #26008C;
+      --primary-hover: #1b0066;
+      --primary-soft: #f3f0ff;
+      --gold: #C59B27;
+      --gold-soft: #fdf8ea;
+      --crimson: #9E1B24;
+      --crimson-soft: #fdf2f3;
+      --bg-page: #f8f7fc;
+      --bg-card: #ffffff;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(16px, 1.5vw, 22px);
+      color: var(--text-main);
+      background: var(--bg-page);
+      width: 100%;
+      max-width: 1440px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(0.6rem, 1.8vw, 1.2rem) clamp(0.75rem, 2.5vw, 2rem) clamp(0.75rem, 2vw, 1.25rem);
+      box-sizing: border-box;
+      overflow-x: hidden;
+      line-height: 1.45;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.6rem, 1.5vh, 1rem);
+    }
+
+    #rus-trainer-tilda-widget *,
+    #rus-trainer-tilda-widget *::before,
+    #rus-trainer-tilda-widget *::after {
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    /* Панель управления */
+    #rus-trainer-tilda-widget .cr-toolbar {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 0.55rem 0.9rem;
+      box-shadow: 0 4px 12px rgba(38, 0, 140, 0.06);
+    }
+
+    #rus-trainer-tilda-widget .cr-toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-counter {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--primary);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.25rem 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* Сцена с одной большой карточкой на всю оставшуюся высоту */
+    #rus-trainer-tilda-widget .cr-stage {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      perspective: 1600px;
+      width: 100%;
+      min-height: 55vh;
+    }
+
+    #rus-trainer-tilda-widget .cr-flashcard {
+      display: none;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 55vh;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      border-radius: 18px;
+      outline: none;
+    }
+
+    #rus-trainer-tilda-widget .cr-flashcard.is-active {
+      display: grid;
+    }
+
+    #rus-trainer-tilda-widget .cr-flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    #rus-trainer-tilda-widget .cr-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      min-height: 55vh;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: clamp(1.1rem, 3vw, 2.2rem) clamp(1.2rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(38, 0, 140, 0.1);
+      overflow-wrap: break-word;
+      word-break: break-word;
+      min-width: 0;
+    }
+
+    /* Лицевая сторона */
+    #rus-trainer-tilda-widget .cr-front {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-top: 7px solid var(--primary);
+    }
+
+    /* Обратная сторона (ключ) */
+    #rus-trainer-tilda-widget .cr-back {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      border-top: 7px solid var(--gold);
+      transform: rotateY(180deg);
+    }
+
+    #rus-trainer-tilda-widget .cr-face-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-cat-badge {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 0.25rem 0.7rem;
+      font-style: normal;
+      max-width: 100%;
+    }
+
+    #rus-trainer-tilda-widget .cr-back .cr-cat-badge {
+      background: #ffffff;
+      border: 1px solid var(--gold);
+    }
+
+    #rus-trainer-tilda-widget .cr-num-badge {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #ffffff;
+      background: var(--primary);
+      border-radius: 8px;
+      padding: 0.25rem 0.65rem;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    #rus-trainer-tilda-widget .cr-face-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.8rem, 2vh, 1.4rem);
+      padding: 1rem 0.5rem;
+      width: 100%;
+      max-width: 1080px;
+      min-width: 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-card-text {
+      margin: 0;
+      font-size: clamp(1.3rem, 3.4vw, 2.5rem);
+      line-height: 1.35;
+      color: var(--text-main);
+      font-style: normal;
+      font-weight: bold;
+      max-width: 100%;
+    }
+
+    #rus-trainer-tilda-widget .cr-answer-text {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.6vw, 1.95rem);
+      line-height: 1.4;
+      color: var(--text-main);
+      font-style: normal;
+      max-width: 100%;
+    }
+
+    #rus-trainer-tilda-widget .cr-verdict {
+      display: inline-block;
+      font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 1.2rem;
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--crimson);
+      font-style: normal;
+    }
+
+    #rus-trainer-tilda-widget .cr-verdict.is-true {
+      background: var(--success);
+    }
+
+    #rus-trainer-tilda-widget .cr-verdict.is-debate {
+      background: var(--primary);
+    }
+
+    #rus-trainer-tilda-widget .cr-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Навигация */
+    #rus-trainer-tilda-widget .cr-nav {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-nav-btn {
+      flex: 1 1 0;
+      max-width: 14rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Точки навигации 1-22 */
+    #rus-trainer-tilda-widget .cr-dots {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(0.28rem, 0.8vw, 0.42rem);
+    }
+
+    #rus-trainer-tilda-widget .cr-dot {
+      appearance: none;
+      width: clamp(1.6rem, 3.2vw, 1.9rem);
+      height: clamp(1.6rem, 3.2vw, 1.9rem);
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    #rus-trainer-tilda-widget .cr-dot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #rus-trainer-tilda-widget .cr-dot.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+      #rus-trainer-tilda-widget .cr-toolbar {
+        justify-content: center;
+      }
+      #rus-trainer-tilda-widget .cr-nav-btn {
+        max-width: none;
+      }
+      #rus-trainer-tilda-widget .cr-stage,
+      #rus-trainer-tilda-widget .cr-flashcard,
+      #rus-trainer-tilda-widget .cr-face {
+        min-height: 50vh;
+      }
+    }
+  </style>
+
+  <!-- Панель управления -->
+  <div class="cr-toolbar">
+    <div class="cr-toolbar-group">
+      <button type="button" class="cr-btn" data-action="font-dec" aria-label="Riduci carattere">A−</button>
+      <button type="button" class="cr-btn" data-action="font-inc" aria-label="Aumenta carattere">A+</button>
+    </div>
+    <span class="cr-counter" data-role="counter">1 / 22</span>
+    <div class="cr-toolbar-group">
+      <button type="button" class="cr-btn" data-action="flip">Gira carta</button>
+      <button type="button" class="cr-btn cr-btn-primary" data-action="reset">Ricomincia</button>
+    </div>
+  </div>
+
+  <!-- Сцена с карточками (по одной на экран) -->
+  <div class="cr-stage">
+
+    <div class="cr-flashcard is-active" tabindex="0" data-index="0">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">1 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Остров Кеймада-Гранди — самое безопасное место на Земле.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">1 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самое опасное.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="1">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">2 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Байкал — самое солёное озеро в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">2 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самое глубокое и самое древнее.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="2">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">3 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Озеро Эльтон — самое маленькое озеро в Европе.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">3 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Это самое большое солёное озеро.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="3">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">4 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Мёртвое море — самое солёное место на Земле.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">4 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! В тексте: «даже Мёртвое море не такое солёное, как озеро Эльтон».</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="4">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">5 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Село Оймякон — самое жаркое место, где живут люди.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">5 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самое холодное.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="5">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">6 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Канарские острова — это место, где самый холодный климат на планете.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">6 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Там самый оптимальный климат, вечная весна.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="6">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">7 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Янг-Стрит в Канаде — самая короткая улица в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">7 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самая длинная. А самая короткая — Эбенезер-плейс в Шотландии.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="7">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">8 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Пятая авеню в Нью-Йорке — самая дешёвая улица в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">8 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самая дорогая.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="8">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">9 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Ломбард-стрит в Сан-Франциско — самая обычная улица в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">9 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Эта улица очень необычная, потому что там одностороннее движение и очень крутые повороты.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="9">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">10 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Январь — самый жаркий месяц в Италии.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">10 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Январь — холодный месяц.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="10">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">11 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Август — самый холодный месяц в Риме.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">11 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! В августе в Италии очень жарко.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="11">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">12 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Понедельник — самый хороший день!</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">12 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict is-debate">Opinione</span>
+          <p class="cr-answer-text">Это спорно и очень индивидуально, но обычно в России говорят, что «понедельник — день тяжёлый».</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="12">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">13 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Воскресенье — самый трудный день.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">13 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самый лёгкий, свободный, потому что это выходной.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="13">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">14 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Пицца — самая популярная еда в Италии.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">14 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict is-true">ВЕРНО</span>
+          <p class="cr-answer-text">Да, правда!</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="14">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">15 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Венеция — самый шумный город в Италии.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">15 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет, «шумный город» — это город, где есть машины.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="15">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">16 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Милан — самый дешёвый город в Италии.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">16 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Он очень дорогой.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="16">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">17 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Москва — самый маленький город в Европе.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">17 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самый большой.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="17">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Общие знания</span>
+          <span class="cr-num-badge">18 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Китайский язык — самый лёгкий язык в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">18 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самый трудный.</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="18">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Личные / игровые</span>
+          <span class="cr-num-badge">19 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Русский язык — самый трудный язык в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">19 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict is-debate">Opinione</span>
+          <p class="cr-answer-text">Это спорно. Для кого как. А как вы думаете?</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="19">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Личные / игровые</span>
+          <span class="cr-num-badge">20 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Наш урок — самый скучный урок в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">20 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Самый интересный!</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="20">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Личные / игровые</span>
+          <span class="cr-num-badge">21 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">У нас в группе — самые хорошие студенты!</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">21 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict is-true">ВЕРНО</span>
+          <p class="cr-answer-text">Да, это правда!</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+    <div class="cr-flashcard" tabindex="0" data-index="21">
+      <div class="cr-face cr-front">
+        <div class="cr-face-top">
+          <span class="cr-cat-badge">Личные / игровые</span>
+          <span class="cr-num-badge">22 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <p class="cr-card-text">Итальянское кофе — самое вкусное кофе в мире.</p>
+        </div>
+        <div class="cr-hint">Clicca per girare ↻</div>
+      </div>
+      <div class="cr-face cr-back">
+        <div class="cr-face-top">
+          <span class="cr-num-badge">22 / 22</span>
+        </div>
+        <div class="cr-face-body">
+          <span class="cr-verdict">НЕПРАВДА</span>
+          <p class="cr-answer-text">Нет! Кофе — это «он»: самый вкусный кофе!</p>
+        </div>
+        <div class="cr-hint">Clicca per tornare ↺</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Навигация ← Indietro / Avanti → -->
+  <div class="cr-nav">
+    <button type="button" class="cr-btn cr-nav-btn" data-action="prev">← Indietro</button>
+    <button type="button" class="cr-btn cr-btn-primary cr-nav-btn" data-action="next">Avanti →</button>
+  </div>
+
+  <!-- Точки навигации 1–22 -->
+  <div class="cr-dots" role="navigation" aria-label="Carte">
+    <button type="button" class="cr-dot is-current" data-goto="0">1</button>
+    <button type="button" class="cr-dot" data-goto="1">2</button>
+    <button type="button" class="cr-dot" data-goto="2">3</button>
+    <button type="button" class="cr-dot" data-goto="3">4</button>
+    <button type="button" class="cr-dot" data-goto="4">5</button>
+    <button type="button" class="cr-dot" data-goto="5">6</button>
+    <button type="button" class="cr-dot" data-goto="6">7</button>
+    <button type="button" class="cr-dot" data-goto="7">8</button>
+    <button type="button" class="cr-dot" data-goto="8">9</button>
+    <button type="button" class="cr-dot" data-goto="9">10</button>
+    <button type="button" class="cr-dot" data-goto="10">11</button>
+    <button type="button" class="cr-dot" data-goto="11">12</button>
+    <button type="button" class="cr-dot" data-goto="12">13</button>
+    <button type="button" class="cr-dot" data-goto="13">14</button>
+    <button type="button" class="cr-dot" data-goto="14">15</button>
+    <button type="button" class="cr-dot" data-goto="15">16</button>
+    <button type="button" class="cr-dot" data-goto="16">17</button>
+    <button type="button" class="cr-dot" data-goto="17">18</button>
+    <button type="button" class="cr-dot" data-goto="18">19</button>
+    <button type="button" class="cr-dot" data-goto="19">20</button>
+    <button type="button" class="cr-dot" data-goto="20">21</button>
+    <button type="button" class="cr-dot" data-goto="21">22</button>
+  </div>
+
+  <script>
+  (function() {
+    var widgets = document.querySelectorAll('.cr-widget');
+    widgets.forEach(function(root) {
+      if (root.dataset.crFlashInit === '1') return;
+      root.dataset.crFlashInit = '1';
+
+      var cards = root.querySelectorAll('.cr-flashcard');
+      var dots = root.querySelectorAll('.cr-dot');
+      var counterEl = root.querySelector('[data-role="counter"]');
+      var btnPrev = root.querySelector('[data-action="prev"]');
+      var btnNext = root.querySelector('[data-action="next"]');
+      var btnFlip = root.querySelector('[data-action="flip"]');
+      var btnReset = root.querySelector('[data-action="reset"]');
+      var btnInc = root.querySelector('[data-action="font-inc"]');
+      var btnDec = root.querySelector('[data-action="font-dec"]');
+
+      var total = cards.length;
+      var current = 0;
+      var fontSize = null;
+
+      try {
+        var savedFont = parseInt(localStorage.getItem('cr_flash_font_size'), 10);
+        if (savedFont >= 14 && savedFont <= 36) {
+          fontSize = savedFont;
+          root.style.fontSize = fontSize + 'px';
+        }
+      } catch (e) {}
+
+      function showCard(index) {
+        if (index < 0 || index >= total) return;
+        current = index;
+        cards.forEach(function(card, i) {
+          card.classList.toggle('is-active', i === current);
+          if (i !== current) card.classList.remove('is-flipped');
+        });
+        dots.forEach(function(dot, i) {
+          dot.classList.toggle('is-current', i === current);
+        });
+        if (counterEl) counterEl.textContent = (current + 1) + ' / ' + total;
+        if (btnPrev) btnPrev.disabled = current === 0;
+        if (btnNext) btnNext.disabled = current === total - 1;
+      }
+
+      function flipCurrent() {
+        var activeCard = cards[current];
+        if (activeCard) activeCard.classList.toggle('is-flipped');
+      }
+
+      cards.forEach(function(card) {
+        card.addEventListener('click', function(e) {
+          e.stopPropagation();
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var idx = parseInt(dot.getAttribute('data-goto'), 10);
+          showCard(idx);
+        });
+      });
+
+      if (btnPrev) {
+        btnPrev.addEventListener('click', function(e) {
+          e.stopPropagation();
+          showCard(current - 1);
+        });
+      }
+
+      if (btnNext) {
+        btnNext.addEventListener('click', function(e) {
+          e.stopPropagation();
+          showCard(current + 1);
+        });
+      }
+
+      if (btnFlip) {
+        btnFlip.addEventListener('click', function(e) {
+          e.stopPropagation();
+          flipCurrent();
+        });
+      }
+
+      if (btnReset) {
+        btnReset.addEventListener('click', function(e) {
+          e.stopPropagation();
+          cards.forEach(function(c) { c.classList.remove('is-flipped'); });
+          showCard(0);
+        });
+      }
+
+      function getCurrentFontSize() {
+        if (fontSize !== null) return fontSize;
+        var computed = parseFloat(window.getComputedStyle(root).fontSize);
+        return isNaN(computed) ? 18 : Math.round(computed);
+      }
+
+      if (btnInc) {
+        btnInc.addEventListener('click', function(e) {
+          e.stopPropagation();
+          fontSize = Math.min(36, getCurrentFontSize() + 2);
+          root.style.fontSize = fontSize + 'px';
+          try { localStorage.setItem('cr_flash_font_size', String(fontSize)); } catch (err) {}
+        });
+      }
+
+      if (btnDec) {
+        btnDec.addEventListener('click', function(e) {
+          e.stopPropagation();
+          fontSize = Math.max(14, getCurrentFontSize() - 2);
+          root.style.fontSize = fontSize + 'px';
+          try { localStorage.setItem('cr_flash_font_size', String(fontSize)); } catch (err) {}
+        });
+      }
+
+      root.addEventListener('click', function(e) {
+        e.stopPropagation();
+      }, false);
+
+      showCard(0);
+    });
+  })();
+  </script>
+</div>
+
+</body>
+</html>
